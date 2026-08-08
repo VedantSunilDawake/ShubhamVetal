@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shubham — Strength & Conditioning Coach</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@400;500;600;700&family=Work+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  /* ============================================================
+     CONFIG NOTE FOR SHUBHAM — see README.md for full instructions.
+     Search this file for "EDIT ME" to find every spot to personalize.
+     ============================================================ */
+
+  :root{
+    --ink:        #1C1B19;   /* near-black charcoal, base background */
+    --ink-soft:   #29271F;   /* slightly lifted panel on ink */
+    --paper:      #EDE6D6;   /* chalk paper, light background */
+    --paper-dim:  #E1D8C3;
+    --bronze:     #B08D57;   /* brass weight-plate accent */
+    --olive:      #5C6650;   /* grounded secondary accent */
+    --rust:       #C1440E;   /* sparing use — CTA / highlight only */
+    --text-dim:   #A79E8C;   /* muted text on ink */
+    --text-dim-2: #6E6A5E;   /* muted text on paper */
+
+    --display: 'Zilla Slab', Georgia, serif;
+    --body:    'Work Sans', -apple-system, sans-serif;
+    --mono:    'IBM Plex Mono', ui-monospace, monospace;
+  }
+
+  *{margin:0; padding:0; box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family: var(--body);
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  img{max-width:100%; display:block;}
+  a{color:inherit;}
+  section{padding: 96px 24px;}
+  @media (max-width: 720px){ section{padding: 64px 20px;} }
+  .wrap{max-width: 1040px; margin: 0 auto;}
+  .eyebrow{
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--bronze);
+    display:flex; align-items:center; gap:10px;
+    margin-bottom: 18px;
+  }
+  .eyebrow::before{
+    content:"";
+    width: 22px; height: 1px;
+    background: var(--bronze);
+  }
+  h1,h2,h3{font-family: var(--display); font-weight:600; line-height:1.05;}
+  .btn{
+    display:inline-flex; align-items:center; gap:10px;
+    font-family: var(--mono); font-size: 13px; letter-spacing:.04em;
+    text-transform: uppercase; text-decoration:none;
+    padding: 15px 26px; border-radius: 2px; border: 1px solid transparent;
+    cursor:pointer; transition: transform .15s ease, background .2s ease, color .2s ease, border-color .2s ease;
+  }
+  .btn:hover{ transform: translateY(-1px); }
+  .btn:focus-visible{ outline: 2px solid var(--bronze); outline-offset: 3px; }
+  .btn-primary{ background: var(--rust); color: var(--paper); }
+  .btn-primary:hover{ background:#a83a0c; }
+  .btn-ghost-dark{ border-color: rgba(237,230,214,.35); color: var(--paper); }
+  .btn-ghost-dark:hover{ border-color: var(--paper); background: rgba(237,230,214,.06); }
+  .btn-ghost-light{ border-color: rgba(28,27,25,.3); color: var(--ink); }
+  .btn-ghost-light:hover{ border-color: var(--ink); background: rgba(28,27,25,.05); }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration: 0.001s !important; transition-duration: 0.001s !important; }
+    html{ scroll-behavior:auto; }
+  }
+
+  /* ---------- NAV ---------- */
+  header{
+    position: sticky; top:0; z-index: 40;
+    background: rgba(28,27,25,.92);
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid rgba(237,230,214,.1);
+  }
+  nav.wrap{
+    max-width:1040px; padding: 18px 24px;
+    display:flex; align-items:center; justify-content:space-between;
+  }
+  .brand{
+    font-family: var(--display); color: var(--paper);
+    font-size: 20px; letter-spacing: .01em; text-decoration:none;
+  }
+  .brand b{color: var(--bronze); font-weight:600;}
+  .nav-links{ display:flex; gap: 28px; list-style:none; }
+  .nav-links a{
+    font-family: var(--mono); font-size: 12.5px; letter-spacing:.05em;
+    text-transform: uppercase; color: var(--text-dim); text-decoration:none;
+    transition: color .2s ease;
+  }
+  .nav-links a:hover{ color: var(--paper); }
+  @media (max-width: 640px){ .nav-links{ display:none; } }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    background: var(--ink); color: var(--paper);
+    padding: 120px 24px 80px;
+    position: relative; overflow: hidden;
+  }
+  .hero .wrap{ position:relative; z-index:2; }
+  .hero-eyebrow{
+    font-family: var(--mono); font-size:12px; letter-spacing:.14em;
+    text-transform: uppercase; color: var(--bronze); margin-bottom: 22px;
+  }
+  .hero h1{
+    font-size: clamp(40px, 7vw, 78px);
+    max-width: 820px;
+    color: var(--paper);
+  }
+  .hero h1 em{ font-style: normal; color: var(--bronze); }
+  .hero p.lede{
+    font-size: 19px; color: var(--text-dim);
+    max-width: 480px; margin-top: 24px;
+  }
+  .hero-ctas{ display:flex; flex-wrap:wrap; gap:14px; margin-top: 40px; }
+
+  /* signature: ticking tally-mark ledger strip */
+  .ledger{
+    margin-top: 72px;
+    border-top: 1px solid rgba(237,230,214,.15);
+    padding-top: 26px;
+    display:flex; align-items:center; gap: 22px; flex-wrap:wrap;
+  }
+  .ledger-label{
+    font-family: var(--mono); font-size: 11.5px; letter-spacing:.1em;
+    text-transform: uppercase; color: var(--text-dim);
+  }
+  .tally-row{ display:flex; gap: 7px; align-items:flex-end; height: 28px; }
+  .tally-row svg{ height: 100%; }
+  .tally-row .stroke{
+    stroke: var(--bronze); stroke-width: 3; stroke-linecap: round;
+    fill:none;
+    stroke-dasharray: 30; stroke-dashoffset: 30;
+    animation: draw 0.5s ease forwards;
+  }
+  .tally-row .slash .stroke{ stroke: var(--rust); }
+  @keyframes draw{ to{ stroke-dashoffset: 0; } }
+
+  /* ---------- ABOUT ---------- */
+  .about{ background: var(--paper); }
+  .about-grid{
+    display:grid; grid-template-columns: 0.85fr 1.15fr; gap: 56px; align-items:start;
+  }
+  @media (max-width: 800px){ .about-grid{ grid-template-columns: 1fr; } }
+  .portrait{
+    aspect-ratio: 4/5; background: var(--ink-soft);
+    border: 1px solid rgba(28,27,25,.12);
+    display:flex; align-items:center; justify-content:center;
+    color: var(--text-dim); font-family: var(--mono); font-size: 12px;
+    text-align:center; padding: 20px;
+  }
+  .about h2{ font-size: clamp(30px, 4vw, 42px); margin-bottom: 20px; }
+  .about p{ color: var(--text-dim-2); font-size: 16.5px; max-width: 54ch; margin-bottom: 14px; }
+  .cred-log{ margin-top: 30px; border-top: 1px solid rgba(28,27,25,.12); }
+  .cred-row{
+    display:flex; justify-content:space-between; gap: 20px;
+    padding: 14px 0; border-bottom: 1px solid rgba(28,27,25,.12);
+    font-family: var(--mono); font-size: 13px;
+  }
+  .cred-row .n{ color: var(--bronze); min-width: 70px; }
+  .cred-row .d{ color: var(--ink); flex:1; }
+
+  /* ---------- APPROACH ---------- */
+  .approach{ background: var(--ink-soft); color: var(--paper); }
+  .approach .eyebrow{ color: var(--bronze); }
+  .approach h2{ color: var(--paper); font-size: clamp(28px,4vw,38px); max-width: 30ch; margin-bottom: 48px; }
+  .steps{ display:grid; grid-template-columns: repeat(3,1fr); gap: 32px; }
+  @media (max-width: 800px){ .steps{ grid-template-columns: 1fr; } }
+  .step{ border-top: 1px solid rgba(237,230,214,.2); padding-top: 22px; }
+  .step .num{ font-family: var(--mono); color: var(--bronze); font-size: 13px; margin-bottom: 14px; display:block; }
+  .step h3{ font-size: 22px; color: var(--paper); margin-bottom: 10px; }
+  .step p{ color: var(--text-dim); font-size: 15px; }
+
+  /* ---------- LEADS ---------- */
+  .leads{ background: var(--paper); }
+  .panel{
+    background: #fff; border: 1px solid rgba(28,27,25,.12);
+    padding: 40px; margin-top: 36px;
+  }
+  @media (max-width: 640px){ .panel{ padding: 24px; } }
+  .leads h2{ font-size: clamp(30px,4vw,42px); max-width: 20ch; }
+  .leads p.sub{ color: var(--text-dim-2); font-size: 16.5px; max-width: 56ch; margin-top: 16px; }
+  .form-frame-wrap{ position:relative; }
+  iframe.gform{
+    width:100%; min-height: 640px; border: none; background: var(--paper-dim);
+  }
+  .form-fallback{
+    display:flex; align-items:center; justify-content:center; text-align:center;
+    padding: 60px 20px; color: var(--text-dim-2); font-family: var(--mono); font-size: 13px;
+    background: var(--paper-dim); border: 1px dashed rgba(28,27,25,.25);
+  }
+  .panel-foot{ margin-top: 22px; display:flex; flex-wrap:wrap; gap: 14px; }
+
+  /* ---------- CLIENT LOG ---------- */
+  .clients{ background: var(--ink); color: var(--paper); }
+  .clients .eyebrow{ color: var(--bronze); }
+  .clients h2{ color: var(--paper); font-size: clamp(30px,4vw,42px); max-width: 22ch; }
+  .clients p.sub{ color: var(--text-dim); font-size: 16.5px; max-width: 58ch; margin-top: 16px; }
+  .client-steps{
+    display:grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 44px;
+  }
+  @media (max-width: 800px){ .client-steps{ grid-template-columns: 1fr; } }
+  .client-step{
+    background: var(--ink-soft); border: 1px solid rgba(237,230,214,.1);
+    padding: 26px; display:flex; flex-direction:column; gap:10px;
+  }
+  .client-step .tick{ font-family: var(--mono); color: var(--olive); font-size: 12px; letter-spacing:.08em; text-transform:uppercase;}
+  .client-step h3{ font-size: 18px; color: var(--paper); }
+  .client-step p{ color: var(--text-dim); font-size: 14.5px; }
+  .clients .panel{
+    background: var(--ink-soft); border: 1px solid rgba(237,230,214,.12); color: var(--paper);
+  }
+  .clients .form-fallback{ background: #201F19; color: var(--text-dim); border-color: rgba(237,230,214,.2); }
+
+  /* ---------- FOOTER ---------- */
+  footer{ background: var(--ink); color: var(--text-dim); border-top: 1px solid rgba(237,230,214,.1); }
+  .foot-grid{
+    display:grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 40px; padding: 64px 24px 40px;
+  }
+  @media (max-width: 720px){ .foot-grid{ grid-template-columns: 1fr; padding: 48px 20px 32px; } }
+  .foot-grid h4{
+    font-family: var(--mono); font-size: 12px; letter-spacing:.1em; text-transform:uppercase;
+    color: var(--bronze); margin-bottom: 16px;
+  }
+  .foot-brand{ font-family: var(--display); font-size: 24px; color: var(--paper); margin-bottom: 10px; }
+  .foot-grid p, .foot-grid a{ font-size: 14.5px; color: var(--text-dim); text-decoration:none; display:block; margin-bottom: 8px; }
+  .foot-grid a:hover{ color: var(--paper); }
+  .foot-bottom{
+    max-width:1040px; margin:0 auto; padding: 20px 24px 40px;
+    font-family: var(--mono); font-size: 11.5px; color: var(--text-dim-2);
+    border-top: 1px solid rgba(237,230,214,.08); padding-top: 24px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap">
+    <a href="#top" class="brand">SHUBHAM <b>FIT</b></a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#approach">Approach</a></li>
+      <li><a href="#new-client">New Client</a></li>
+      <li><a href="#client-log">Client Log</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-eyebrow">STRENGTH &amp; CONDITIONING COACHING</div>
+    <!-- EDIT ME: headline / tagline -->
+    <h1>Show up. Log it.<br><em>Get stronger.</em></h1>
+    <p class="lede">One-on-one coaching for people who want a plan, not guesswork — built around your goals, tracked every week.</p>
+    <div class="hero-ctas">
+      <a href="#new-client" class="btn btn-primary">Start training</a>
+      <a href="#client-log" class="btn btn-ghost-dark">Already a client? Log progress</a>
+    </div>
+
+    <div class="ledger">
+      <span class="ledger-label">Sessions logged this week</span>
+      <div class="tally-row" id="tallyRow" aria-hidden="true"></div>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="wrap about-grid">
+    <!-- EDIT ME: swap this placeholder box for an actual <img src="your-photo.jpg" alt="Shubham"> -->
+    <div class="portrait">PHOTO OF SHUBHAM<br>(replace this box with an &lt;img&gt; tag)</div>
+    <div>
+      <div class="eyebrow" style="color:var(--olive)">About</div>
+      <h2>Coaching that fits your life, not a template.</h2>
+      <!-- EDIT ME: bio copy -->
+      <p>I'm Shubham, a strength and conditioning coach. I work with a small roster of clients at a time so every program is actually built around your schedule, your injuries, your goals — not a generic plan.</p>
+      <p>Whether you're starting from zero or chasing a specific number on the bar, the process is the same: assess honestly, program deliberately, and adjust based on what the log tells us.</p>
+
+      <div class="cred-log">
+        <!-- EDIT ME: certifications / experience — add or remove rows freely -->
+        <div class="cred-row"><span class="n">CERT.</span><span class="d">Certified Personal Trainer</span></div>
+        <div class="cred-row"><span class="n">EXP.</span><span class="d">5+ years coaching strength &amp; general fitness</span></div>
+        <div class="cred-row"><span class="n">FOCUS</span><span class="d">Strength training, fat loss, mobility</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="approach" id="approach">
+  <div class="wrap">
+    <div class="eyebrow">The process</div>
+    <h2>Three stages, repeated every cycle.</h2>
+    <div class="steps">
+      <div class="step">
+        <span class="num">01 — Assess</span>
+        <h3>Where you are</h3>
+        <p>Baseline strength, mobility, and goals — an honest starting point before any program gets written.</p>
+      </div>
+      <div class="step">
+        <span class="num">02 — Program</span>
+        <h3>What we do about it</h3>
+        <p>A training plan built around your equipment, schedule, and recovery — not a copy-pasted routine.</p>
+      </div>
+      <div class="step">
+        <span class="num">03 — Adjust</span>
+        <h3>What the log tells us</h3>
+        <p>Weekly progress reports decide the next block. Nothing runs on autopilot for long.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="leads" id="new-client">
+  <div class="wrap">
+    <div class="eyebrow" style="color:var(--rust)">New here</div>
+    <h2>Tell me about your goals.</h2>
+    <p class="sub">Fill in the short form below — training background, goals, and availability. I reply personally within a day or two to set up a first call.</p>
+
+    <div class="panel">
+      <!--
+        EDIT ME — NEW LEAD FORM
+        1. Create a Google Form (Google Forms → Blank form) with fields like:
+           Name, Phone/Email, Current fitness level, Goal, Preferred days/times.
+        2. In the Form editor: Send → the "<>" embed icon → copy the src URL.
+        3. Paste that URL below, replacing PASTE_NEW_LEAD_FORM_EMBED_URL_HERE.
+        4. Also replace PASTE_NEW_LEAD_FORM_LINK_HERE with the plain "Send" link,
+           used as a fallback button for anyone whose browser blocks the embed.
+      -->
+      <iframe class="gform" title="New client enquiry form"
+        src="https://docs.google.com/forms/d/e/1FAIpQLSfG7yw7H7P2VKta-utsI4fauXuog2RArT21d4mH-UwyBJN1Mg/viewform?embedded=true"
+        loading="lazy">
+      </iframe>
+      <noscript>
+        <div class="form-fallback">Enable JavaScript, or use the link below, to fill in the enquiry form.</div>
+      </noscript>
+      <div class="panel-foot">
+        <a class="btn btn-ghost-light" href="https://docs.google.com/forms/d/e/1FAIpQLSfG7yw7H7P2VKta-utsI4fauXuog2RArT21d4mH-UwyBJN1Mg/viewform" target="_blank" rel="noopener">Open form in a new tab ↗</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="clients" id="client-log">
+  <div class="wrap">
+    <div class="eyebrow">Existing clients</div>
+    <h2>Log this week's progress.</h2>
+    <p class="sub">Three steps, every week — takes under five minutes and keeps your program on track.</p>
+
+    <div class="client-steps">
+      <div class="client-step">
+        <span class="tick">Step 1</span>
+        <h3>Fill the check-in form</h3>
+        <p>Weight, measurements, energy, and notes on how the week's sessions felt.</p>
+      </div>
+      <div class="client-step">
+        <span class="tick">Step 2</span>
+        <h3>Drop your photos</h3>
+        <p>Add progress photos to your shared Drive folder — same folder every week, dated.</p>
+      </div>
+      <div class="client-step">
+        <span class="tick">Step 3</span>
+        <h3>I review &amp; adjust</h3>
+        <p>Your next block gets tuned based on the log — you'll hear back before your next session.</p>
+      </div>
+    </div>
+
+    <div class="panel">
+      <!--
+        EDIT ME — PROGRESS CHECK-IN FORM
+        1. Create a second Google Form for weekly check-ins: Weight, measurements,
+           energy/soreness, notes, and a file-upload question for progress photos
+           (Google Forms supports file uploads natively — turn this on in the
+           question's settings; it saves straight into a linked Drive folder).
+        2. Have responses collected into a Google Sheet (Responses tab →
+           the green Sheets icon) so you can scan everyone's log in one place.
+        3. Grab the embed src the same way as above and paste it in.
+      -->
+      <iframe class="gform" title="Weekly progress check-in form"
+        src="PASTE_PROGRESS_FORM_EMBED_URL_HERE"
+        loading="lazy">
+      </iframe>
+      <div class="panel-foot">
+        <a class="btn btn-ghost-dark" href="PASTE_PROGRESS_FORM_LINK_HERE" target="_blank" rel="noopener">Open form in a new tab ↗</a>
+        <!-- EDIT ME: shared Google Drive folder link for progress photos -->
+        <a class="btn btn-ghost-dark" href="PASTE_SHARED_DRIVE_FOLDER_LINK_HERE" target="_blank" rel="noopener">Open shared photo folder ↗</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot-grid">
+    <div>
+      <div class="foot-brand">Shubham <span style="color:var(--bronze)">Fit</span></div>
+      <!-- EDIT ME: short footer line -->
+      <p>Strength &amp; conditioning coaching, one client at a time.</p>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <!-- EDIT ME: real contact details -->
+      <a href="mailto:shubham@example.com">shubham@example.com</a>
+      <a href="tel:+910000000000">+91 00000 00000</a>
+      <a href="#">Instagram ↗</a>
+    </div>
+    <div>
+      <h4>Based in</h4>
+      <!-- EDIT ME: location -->
+      <p>Ratnagiri, Maharashtra</p>
+      <p>In-person &amp; online coaching</p>
+    </div>
+  </div>
+  <div class="foot-bottom">© <span id="year"></span> Shubham Fit. All rights reserved.</div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Signature ledger: draws a small row of tally marks + a closing slash,
+  // like a hand-kept training log. Purely decorative / ambient.
+  (function tally(){
+    const row = document.getElementById('tallyRow');
+    if(!row) return;
+    const marks = 4; // four uprights + one diagonal slash = a classic "5" tally group
+    for(let i=0;i<marks;i++){
+      const s = document.createElementNS('http://www.w3.org/2000/svg','svg');
+      s.setAttribute('viewBox','0 0 12 28');
+      s.setAttribute('width','12'); s.setAttribute('height','28');
+      const line = document.createElementNS('http://www.w3.org/2000/svg','line');
+      line.setAttribute('x1','6'); line.setAttribute('y1','2');
+      line.setAttribute('x2','6'); line.setAttribute('y2','26');
+      line.setAttribute('class','stroke');
+      line.style.animationDelay = (i*0.12)+'s';
+      s.appendChild(line);
+      row.appendChild(s);
+    }
+    const slashWrap = document.createElement('div');
+    slashWrap.className = 'tally-row slash';
+    const s = document.createElementNS('http://www.w3.org/2000/svg','svg');
+    s.setAttribute('viewBox','0 0 28 28');
+    s.setAttribute('width','28'); s.setAttribute('height','28');
+    const line = document.createElementNS('http://www.w3.org/2000/svg','line');
+    line.setAttribute('x1','2'); line.setAttribute('y1','26');
+    line.setAttribute('x2','26'); line.setAttribute('y2','2');
+    line.setAttribute('class','stroke');
+    line.style.animationDelay = '0.5s';
+    s.appendChild(line);
+    slashWrap.appendChild(s);
+    row.appendChild(slashWrap);
+  })();
+</script>
+
+</body>
+</html>
